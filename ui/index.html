@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero-Trust Security Monitor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login-overlay">
+  <div class="login-box">
+    <div class="login-icon">&#x1F512;</div>
+    <h2>Zero-Trust Proxy</h2>
+    <p>Security Dashboard Access</p>
+    <input type="text" id="login-user" placeholder="Username" value="admin">
+    <input type="password" id="login-pass" placeholder="Password" value="admin123">
+    <button id="login-btn">Authenticate</button>
+    <div id="login-error"></div>
+  </div>
+</div>
+
+<div id="dashboard" style="display:none">
+  <header>
+    <div class="header-left">
+      <span class="logo">&#x1F6E1;</span>
+      <h1>Zero-Trust Security Monitor</h1>
+      <span class="badge preemptive">PREEMPTIVE DEFENSE</span>
+    </div>
+    <div class="header-center">
+      <span class="live-indicator" id="live-indicator">&#x25CF;</span>
+      <span id="status-text">LIVE</span>
+      <span id="clock"></span>
+    </div>
+    <div class="header-right">
+      <span id="token-status" class="token-valid">Token Valid</span>
+      <button id="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-value" id="stat-total">0</div>
+      <div class="stat-label">Total Requests</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="stat-throughput">0</div>
+      <div class="stat-label">Req/s</div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-value" id="stat-blocked">0</div>
+      <div class="stat-label">Blocked</div>
+    </div>
+    <div class="stat-card warning">
+      <div class="stat-value" id="stat-anomalies">0</div>
+      <div class="stat-label">Anomalies</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="stat-routes">0</div>
+      <div class="stat-label">Routes Active</div>
+    </div>
+    <div class="stat-card threat-card" id="threat-card">
+      <div class="threat-dot" id="threat-dot"></div>
+      <div class="stat-value" id="stat-threat">AMAN</div>
+      <div class="stat-label">Threat Level</div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div class="panel map-panel">
+      <div class="panel-header">
+        <h2>Traffic Map</h2>
+        <div class="map-legend">
+          <span><i class="dot dot-green"></i> Normal</span>
+          <span><i class="dot dot-yellow"></i> Suspicious</span>
+          <span><i class="dot dot-red"></i> Critical</span>
+        </div>
+      </div>
+      <div class="map-container">
+        <canvas id="world-map"></canvas>
+      </div>
+    </div>
+
+    <div class="panel chart-panel">
+      <div class="panel-header">
+        <h2>Throughput</h2>
+        <span class="throughput-value" id="throughput-current">0/s</span>
+      </div>
+      <div class="chart-container">
+        <canvas id="throughput-chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-grid">
+    <div class="panel log-panel">
+      <div class="panel-header">
+        <h2>Traffic Log</h2>
+        <span class="log-count" id="log-count">0 events</span>
+      </div>
+      <div class="log-container" id="log-container">
+        <div class="log-placeholder">Waiting for traffic data...</div>
+      </div>
+    </div>
+
+    <div class="panel actions-panel">
+      <div class="panel-header">
+        <h2>Security Controls</h2>
+      </div>
+      <div class="actions-body">
+        <div class="action-section">
+          <h3>Block IP</h3>
+          <div class="input-row">
+            <input type="text" id="block-ip-input" placeholder="Enter IP address">
+            <button id="block-btn" class="btn-danger">Block</button>
+          </div>
+        </div>
+        <div class="action-section">
+          <h3>Disable Route</h3>
+          <div class="input-row">
+            <input type="text" id="disable-route-input" placeholder="e.g. /api/users">
+            <button id="disable-route-btn" class="btn-warning">Disable</button>
+          </div>
+        </div>
+        <div class="action-section">
+          <h3>Blocked IPs</h3>
+          <div id="blocked-list" class="blocked-list">
+            <span class="empty-state">No blocked IPs</span>
+          </div>
+        </div>
+        <div class="action-section">
+          <h3>Anomaly Alerts</h3>
+      <div id="alerts-list" class="alerts-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
